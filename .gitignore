@@ -1,0 +1,16 @@
+# Ignorar dependencias y core de Drupal
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/sites/*/settings.php
+/web/sites/*/files/
+/web/sites/*/settings.local.php
+
+# Ignorar archivos de sistema
+.env
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

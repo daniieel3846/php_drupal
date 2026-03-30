@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * @file
+ * Funciones principales del módulo Custom Events.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function custom_events_theme($existing, $type, $theme, $path) {
+  return [
+    'event_list_template' => [
+      'variables' => [
+        'events' => NULL,
+        'title' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() para el formulario de NODO EVENTO.
+ * Maneja la lógica para transformar el campo País en un Select de la API.
+ */
+function custom_events_form_node_evento_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $country_service = \Drupal::service('custom_events.country_service');
+  $countries = $country_service->getCountries();
+
+  if (isset($form['field_pais'])) {
+    // Para campos de texto simple, la estructura suele ser esta:
+    if (isset($form['field_pais']['widget'][0]['value'])) {
+      // Forzamos el tipo Select
+      $form['field_pais']['widget'][0]['value']['#type'] = 'select';
+      $form['field_pais']['widget'][0]['value']['#options'] = $countries;
+      $form['field_pais']['widget'][0]['value']['#empty_option'] = t('- Seleccione un país -');
+      
+      // Quitamos el tamaño predeterminado de la caja de texto
+      unset($form['field_pais']['widget'][0]['value']['#size']);
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() para el formulario de INSCRIPCIÓN.
+ * Cambia el nombre de la función para que no choque con la de arriba.
+ */
+function custom_events_form_registration_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['submit'])) {
+    $form['submit']['#attributes']['style'] = 'background-color: #ffcc00; color: #0056b3; font-weight: bold; border: 2px solid #0056b3; padding: 10px 20px; border-radius: 5px; cursor: pointer;';
+  }
+}

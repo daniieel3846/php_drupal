@@ -1,0 +1,27 @@
+custom_events.event_list:
+  path: '/eventos'
+  defaults:
+    _controller: '\Drupal\custom_events\Controller\EventController::listEvents'
+    _title: 'Eventos Movil Exito'
+  requirements:
+    _permission: 'access content'
+
+custom_events.registration:
+  path: '/inscripcion/{node}'
+  defaults:
+    _form: '\Drupal\custom_events\Form\RegistrationForm'
+    _title: 'Inscripcion'
+  requirements:
+    _permission: 'access content'
+  options:
+    parameters:
+      node:
+        type: 'entity:node'
+
+custom_events.report:
+  path: '/admin/reporte-inscritos'
+  defaults:
+    _controller: '\Drupal\custom_events\Controller\RegistrationReportController::viewReport'
+    _title: 'Reporte'
+  requirements:
+    _permission: 'access administration pages'

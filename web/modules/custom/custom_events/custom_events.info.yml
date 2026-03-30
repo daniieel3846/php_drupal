@@ -1,0 +1,8 @@
+name: 'Custom Events'
+type: module
+description: 'Módulo para gestionar eventos e inscripciones - Prueba Técnica.'
+package: Custom
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime

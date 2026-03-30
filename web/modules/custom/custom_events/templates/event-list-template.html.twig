@@ -1,0 +1,107 @@
+<style>
+  .events-container {
+    max-width: 800px;
+    margin: 20px auto;
+    font-family: 'Arial', sans-serif;
+  }
+  .event-card { 
+    border: 1px solid #e0e0e0; 
+    border-left: 6px solid #0056b3; {# Azul principal #}
+    border-radius: 8px; 
+    padding: 25px; 
+    margin-bottom: 25px; 
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .event-title { 
+    color: #0056b3; 
+    font-weight: bold; 
+    font-size: 1.6rem; 
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .event-description {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-style: italic;
+  }
+  .event-info { 
+    margin: 8px 0; 
+    color: #333; 
+    font-size: 1rem;
+  }
+  .event-info strong {
+    color: #0056b3;
+  }
+  .inscritos-badge {
+    display: inline-block;
+    background-color: #eef4ff;
+    color: #0056b3;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .btn-register { 
+    background-color: #ffcc00; {# Amarillo Móvil Éxito #}
+    color: #0056b3; 
+    padding: 12px 25px; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    display: inline-block; 
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    border: 2px solid #ffcc00;
+    text-align: center;
+  }
+  .btn-register:hover { 
+    background-color: #0056b3; 
+    color: #fff;
+    border-color: #0056b3;
+  }
+</style>
+
+<div class="events-container">
+  <h1 style="text-align: center; color: #0056b3; margin-bottom: 30px;">{{ title }}</h1>
+
+  {% for event in events %}
+    <div class="event-card">
+      <div class="event-title">{{ event.title }}</div>
+      
+      {# Mostramos la descripción (el campo body) #}
+      {% if event.descripcion %}
+        <div class="event-description">
+          {{ event.descripcion|raw }}
+        </div>
+      {% endif %}
+      
+      <div class="event-info">
+        <strong>📍 País:</strong> {{ event.pais }}
+      </div>
+      
+      <div class="event-info">
+        <strong>📅 Fecha:</strong> {{ event.fecha }}
+      </div>
+      
+      <div class="inscritos-badge">
+        👥 {{ event.inscritos }} personas inscritas
+      </div>
+
+      <div style="text-align: right;">
+        {# Usamos la función url() de Drupal para generar el link correcto automáticamente #}
+        <a href="{{ url('custom_events.registration', {'node': event.id}) }}" class="btn-register">
+          INSCRIBIRME AHORA
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 40px; border: 2px dashed #ccc; border-radius: 8px;">
+      <p style="color: #666; font-size: 1.2rem;">No hay eventos disponibles en este momento.</p>
+      <p>Inicia sesión como administrador para crear uno.</p>
+    </div>
+  {% endfor %}
+</div>
