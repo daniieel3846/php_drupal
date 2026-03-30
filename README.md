@@ -1,4 +1,4 @@
-# 🚀 Módulo Custom Events - Prueba Técnica para Móvil Éxito
+# 🚀 Módulo Custom Events - Prueba Técnica PHP Drupal
 
 Este módulo de Drupal 10/11 gestiona la inscripción de usuarios a eventos dinámicos, integrando servicios externos, bases de datos personalizadas y una interfaz de usuario moderna basada en la línea gráfica de **Móvil Éxito**.
 
